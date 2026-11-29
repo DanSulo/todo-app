@@ -5,8 +5,8 @@ from . import views
 app_name = "tasks"
 
 urlpatterns = [
-    path("", views.task_list, name="task_list"),
-    path("add/", views.task_create, name="task_create"),
-    path("<int:pk>/edit/", views.task_update, name="task_update"),
-    path("<int:pk>/delete/", views.task_delete, name="task_delete"),
+    path("", views.TaskListView.as_view(), name="task_list"),
+    path("add/", views.TaskCreateView.as_view(), name="task_create"),
+    path("<int:pk>/edit/", views.TaskUpdateView.as_view(), name="task_update"),
+    path("<int:pk>/delete/", views.TaskDeleteView.as_view(), name="task_delete"),
 ]
