@@ -1,0 +1,17 @@
+{% extends "tasks/base.html" %}
+{% block title %}Wykonane zadania{% endblock %}
+{% block content %}
+    <h2>Wykonane zadania</h2>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <s>{{ task.title }}</s>
+                ({{ task.get_priority_display }})
+                {% if task.due_date %}do {{ task.due_date }}{% endif %}
+            </li>
+        {% empty %}
+            <li>Brak wykonanych zadań.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
