@@ -1,7 +1,7 @@
 {% extends "tasks/base.html" %}
-{% block title %}Dodaj zadanie{% endblock %}
+{% block title %}{% if task %}Edytuj Zadanie {% else %} Dodaj zadanie {% endif %}{% endblock %}
 {% block content %}
-    <h2>Dodaj zadanie</h2>
+    <h2>{% if task %}Edytuj zadanie{% else %}Dodaj zadanie{% endif %}</h2>
 
     <form method="post">
         {% csrf_token %}

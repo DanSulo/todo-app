@@ -10,6 +10,8 @@
                 ({{ task.get_priority_display }})
                 {% if task.due_date %}do {{ task.due_date }}{% endif %}
                 {% if task.is_done %}✔{% endif %}
+                <a href="{% url 'tasks:task_update' task.pk %}">Edytuj</a>
+                <a href="{% url 'tasks:task_delete' task.pk %}">Usuń</a>
             </li>
         {% empty %}
             <li>Brak zadań.</li>
