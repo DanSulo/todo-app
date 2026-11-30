@@ -1,0 +1,26 @@
+{% extends "tasks/base.html" %}
+{% block title %}Wszystkie zadania{% endblock %}
+{% block content %}
+    <h2>Wszystkie zadania</h2>
+    <p><a href="{% url 'tasks:task_create' %}">+ Dodaj zadanie</a></p>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                 {% if task.is_done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
+    ({{ task.get_priority_display }})
+    {% if task.due_date %}do {{ task.due_date }}{% endif %}
+
+    <form method="post" action="{% url 'tasks:task_toggle' task.pk %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">{% if task.is_done %}Cofnij{% else %}Zrobione{% endif %}</button>
+    </form>
+    <a href="{% url 'tasks:task_update' task.pk %}">Edytuj</a>
+    <a href="{% url 'tasks:task_delete' task.pk %}">Usuń</a>
+            </li>
+        {% empty %}
+            <li>Brak zadań.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+
+
