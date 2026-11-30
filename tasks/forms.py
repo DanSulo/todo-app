@@ -11,3 +11,11 @@ class TaskForm(forms.ModelForm):
             "due_date": forms.DateInput(attrs={"type": "date"}),
             "description": forms.Textarea(attrs={"rows": 3}),
         }
+        labels = {
+            "title": "Tytuł",
+            "description": "Opis",
+            "due_date": "Termin",
+            "priority": "Priorytet",
+        
+        }
+        
