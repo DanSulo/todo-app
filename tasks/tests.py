@@ -1,6 +1,8 @@
+from datetime import date
+
 from django.test import TestCase
 from django.urls import reverse
-from datetime import date
+
 from .models import Task
 
 
