@@ -2,25 +2,29 @@
 {% block title %}Wszystkie zadania{% endblock %}
 {% block content %}
     <h2>Wszystkie zadania</h2>
-    <p><a href="{% url 'tasks:task_create' %}">+ Dodaj zadanie</a></p>
-    <ul>
+    <ul class="task-list">
         {% for task in tasks %}
-            <li>
-                 {% if task.is_done %}<s>{{ task.title }}</s>{% else %}{{ task.title }}{% endif %}
-    ({{ task.get_priority_display }})
-    {% if task.due_date %}do {{ task.due_date }}{% endif %}
-
-    <form method="post" action="{% url 'tasks:task_toggle' task.pk %}" style="display:inline">
-        {% csrf_token %}
-        <button type="submit">{% if task.is_done %}Cofnij{% else %}Zrobione{% endif %}</button>
-    </form>
-    <a href="{% url 'tasks:task_update' task.pk %}">Edytuj</a>
-    <a href="{% url 'tasks:task_delete' task.pk %}">Usuń</a>
+            <li class="task{% if task.is_done %} task-done{% endif %}">
+                <div class="task-main">
+                    <span class="task-title">{{ task.title }}</span>
+                    <span class="badge badge-{{ task.priority|lower }}">{{ task.get_priority_display }}</span>
+                    {% if task.due_date %}
+                        <span class="task-due">do {{ task.due_date }}</span>
+                    {% endif %}
+                </div>
+                <div class="task-actions">
+                    <form method="post" action="{% url 'tasks:task_toggle' task.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn">
+                            {% if task.is_done %}Cofnij{% else %}Zrobione{% endif %}
+                        </button>
+                    </form>
+                    <a href="{% url 'tasks:task_update' task.pk %}">Edytuj</a>
+                    <a href="{% url 'tasks:task_delete' task.pk %}" class="link-danger">Usuń</a>
+                </div>
             </li>
         {% empty %}
-            <li>Brak zadań.</li>
+            <li class="empty">Brak zadań.</li>
         {% endfor %}
     </ul>
 {% endblock %}
-
-

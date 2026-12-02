@@ -3,15 +3,19 @@
 {% block content %}
     <h2>Wykonane zadania</h2>
 
-    <ul>
+    <ul class="task-list">
         {% for task in tasks %}
-            <li>
-                <s>{{ task.title }}</s>
-                ({{ task.get_priority_display }})
-                {% if task.due_date %}do {{ task.due_date }}{% endif %}
+            <li class="task task-done">
+                <div class="task-main">
+                    <span class="task-title">{{ task.title }}</span>
+                    <span class="badge badge-{{ task.priority|lower }}">{{ task.get_priority_display }}</span>
+                    {% if task.due_date %}
+                        <span class="task-due">do {{ task.due_date }}</span>
+                    {% endif %}
+                </div>
             </li>
         {% empty %}
-            <li>Brak wykonanych zadań.</li>
+            <li class="empty">Brak wykonanych zadań.</li>
         {% endfor %}
     </ul>
 {% endblock %}
