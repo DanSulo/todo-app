@@ -41,26 +41,52 @@ Konto administratora (panel pod `/admin/`):
 docker compose exec web python manage.py createsuperuser
 ```
 
+## Testy
+
+Testy modelu i widoków (`tasks/tests.py`) uruchamiane przy działających kontenerach:
+
+```bash
+docker compose exec web python manage.py test
+```
+
+Django tworzy na czas testów osobną bazę `test_todo` i usuwa ją po zakończeniu.
+
+## Praca nad kodem w Dockerze
+
+Obraz kopiuje kod podczas budowania, więc zmiany w plikach wymagają `docker compose up --build`.
+Żeby widzieć zmiany od razu, można dodać lokalny plik `docker-compose.override.yml`
+(Compose wczytuje go automatycznie):
+
+```yaml
+services:
+  web:
+    volumes:
+      - .:/app
+```
+
 ## Konfiguracja
 
-Zmienne środowiskowe (wzór w `.env.example`):
+Zmienne środowiskowe (wzór w `.env.example`, w Dockerze czytane z pliku `.env`):
 
 | Zmienna | Opis |
 |---|---|
 | `SECRET_KEY` | klucz Django |
-| `DEBUG` | `1` włącza tryb debug |
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | dane bazy PostgreSQL |
-| `DB_HOST`, `DB_PORT` | adres bazy (w Dockerze `db`, lokalnie `localhost`) |
+| `DEBUG` | `True` włącza tryb debug (domyślnie `False`) |
+| `ALLOWED_HOSTS` | dozwolone hosty, po przecinku (domyślnie `localhost,127.0.0.1`) |
+| `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | dane bazy PostgreSQL |
+| `POSTGRES_HOST`, `POSTGRES_PORT` | adres bazy (w Dockerze `db`, lokalnie `localhost`) |
 
 ## Struktura projektu
 
 ```
-config/      ustawienia projektu i główne adresy URL
-tasks/       aplikacja: model, widoki, formularze, szablony
-  models.py  model Task
-  views.py   widoki klasowe (ListView, CreateView, UpdateView, DeleteView)
-  forms.py   formularz TaskForm
-  templates/ szablony HTML
+config/        ustawienia projektu i główne adresy URL
+tasks/         aplikacja: model, widoki, formularze, szablony
+  models.py    model Task
+  views.py     widoki klasowe (ListView, CreateView, UpdateView, DeleteView)
+  forms.py     formularz TaskForm
+  tests.py     testy modelu i widoków
+  templates/   szablony HTML
+  static/      style CSS
 ```
 
 ## Praca z repozytorium
