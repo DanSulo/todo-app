@@ -1,0 +1,17 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Usuń zadanie{% endblock %}
+
+
+{% block content %}
+    <h2>Usuń zadanie</h2>
+
+    <form method="post" class="card">
+        {% csrf_token %}
+        <p>Czy na pewno chcesz usunąć zadanie „{{ task.title }}"?</p>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Tak, usuń</button>
+            <a href="{% url 'tasks:task_list' %}">Anuluj</a>
+        </div>
+    </form>
+{% endblock %}

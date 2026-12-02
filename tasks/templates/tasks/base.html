@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+    <title>{% block title %}Todo{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Todo</h1>
+                <nav>
+            <a href="{% url 'tasks:task_list' %}">Wszystkie</a> 
+            <a href="{% url 'tasks:task_done_list' %}">Wykonane</a> 
+            <a href="{% url 'tasks:task_create' %}">+ Dodaj zadanie</a>
+        </nav>
+    </header>
+    <main>
+            {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
+
