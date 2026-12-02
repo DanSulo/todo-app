@@ -1,6 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
-
+from datetime import date
 from .models import Task
 
 
@@ -66,3 +66,9 @@ class TaskViewTests(TestCase):
         response = self.client.post(reverse("tasks:task_delete", args=[self.task.pk]))
         self.assertRedirects(response, reverse("tasks:task_list"))
         self.assertFalse(Task.objects.filter(pk=self.task.pk).exists())
+
+    def test_edit_form_shows_due_date_in_iso_format(self):
+        self.task.due_date = date(2026, 12, 24)
+        self.task.save()
+        response = self.client.get(reverse("tasks:task_update", args=[self.task.pk]))
+        self.assertContains(response, 'value="2026-12-24"')
