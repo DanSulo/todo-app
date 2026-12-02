@@ -16,5 +16,4 @@ class TaskForm(forms.ModelForm):
             "description": "Opis",
             "due_date": "Termin",
             "priority": "Priorytet",
-        
         }
