@@ -8,7 +8,7 @@ class TaskForm(forms.ModelForm):
         model = Task
         fields = ["title", "description", "due_date", "priority"]
         widgets = {
-            "due_date": forms.DateInput(attrs={"type": "date"}),
+            "due_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "description": forms.Textarea(attrs={"rows": 3}),
         }
         labels = {
@@ -16,6 +16,4 @@ class TaskForm(forms.ModelForm):
             "description": "Opis",
             "due_date": "Termin",
             "priority": "Priorytet",
-        
         }
-        
